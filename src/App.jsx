@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import photo from "./assets/photo.jpg";
 import Hero from "./Hero.jsx";
 import CreepyButton from "./CreepyButton.jsx";
+import Showcase from "./fx/Showcase.jsx";
+import { WaveGrid, Cube, useReveal } from "./fx/Ambient.jsx";
+import "./fx/fx.css";
 import kebabika1 from "../photos/image.png";
 import worldclock from "../photos/image2.png";
 import sushi from "../photos/image3.png";
@@ -58,6 +61,7 @@ function App(){
   const [l,setL] = useState("uz");
   const t = T[l];
   const x = EXTRA[l];
+  useReveal();
   useEffect(()=>{ document.documentElement.lang = l; },[l]);
   const [open,setOpen] = useState(false);
   useEffect(()=>{
@@ -80,9 +84,10 @@ function App(){
   <section id="projects"><div className="w">
     <div className="h">{t.proj}</div>
     <div className="g3">{t.P.map((p,i)=>(
-      <div className="c" key={i}>
+      <div className="c fx-pop" key={i}>
+        <div className="bar-t" aria-hidden="true">{p[0].toLowerCase().replace(/ /g,"_")}.webp<span>×</span></div>
         <div className="num d">0{i+1}</div>
-        <div className="ph2">{p[3] ? <img src={p[3][0]} alt={p[0]} loading="lazy"/> : t.soon}</div>
+        <div className={p[3] ? "ph2 glitch" : "ph2"} style={p[3] ? {"--img":`url(${p[3][0]})`} : undefined}>{p[3] ? <img src={p[3][0]} alt={p[0]} loading="lazy"/> : t.soon}</div>
         <h3>{p[0]}</h3><p style={{marginBottom:12}}>{p[1]}</p>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
           <div className="ch">{p[2].map(x=><span key={x}>{x}</span>)}</div>
@@ -92,7 +97,9 @@ function App(){
     </div>
   </div></section>
 
-  <section id="process"><div className="w two">
+  <Showcase items={t.P} see={t.see} />
+
+  <section id="process" className="has-fx"><WaveGrid /><Cube label="&lt;/&gt;" className="a" /><div className="w two">
     <div>
       <div className="h">{t.proc}</div>
       {t.S.map((s,i)=>(<div className="step" key={i}><i>0{i+1}</i><div><b>{s[0]}</b><small>{s[1]}</small></div></div>))}
@@ -112,7 +119,7 @@ function App(){
     </div>
   </div></section>
 
-  <section id="skills"><div className="w">
+  <section id="skills" className="has-fx"><Cube label="{ }" className="b" /><Cube label="JS" className="c2" /><div className="w">
     <div className="h">{x.skills}</div>
     <div className="g2">{x.G.map(g=>(<div className="c" key={g[0]}><h3>{g[0]}</h3><div className="ch" style={{marginTop:12}}>{g[1].map(s=><span key={s}>{s}</span>)}</div></div>))}</div>
     <div className="two" style={{marginTop:44}}>
@@ -135,7 +142,7 @@ function App(){
     </div>
   </div></section>
 
-  <section id="contact"><div className="w two">
+  <section id="contact" className="has-fx"><WaveGrid /><div className="w two">
     <div className="big d">{t.let}<em>{t.let2}</em></div>
     <div>
       <div className="h">{t.conn}</div>
@@ -149,7 +156,7 @@ function App(){
     </div>
   </div></section>
 
-  <footer>© 2026 {ME.name}. {t.rights}</footer>
+  <footer><i className="code" />© 2026 {ME.name}. {t.rights}</footer>
   </>);
 }
 export default App;

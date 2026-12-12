@@ -1,0 +1,82 @@
+/* Sarlavha kursori va shtrix-kod */
+section .h::after{content:"_";color:var(--glow);animation:fx-blink 1s steps(1) infinite}
+.code{display:block;width:96px;height:22px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 9px,currentColor 9px 13px,transparent 13px 15px);opacity:.75}
+footer .code{margin:0 auto 10px}
+
+/* Oyna sarlavhasi */
+.bar-t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line);font:500 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);letter-spacing:.5px}
+.c.fx-pop{padding-top:0}
+.c.fx-pop>.bar-t{margin:0 -22px 18px}
+.fx-pop{clip-path:inset(46% 46% 46% 46% round 14px)}
+.fx-pop.in{animation:fx-open .7s cubic-bezier(.22,1,.36,1) both}
+
+/* Glitch: rasm bo'laklari rang siljishi bilan */
+.glitch::before,.glitch::after{content:"";position:absolute;inset:0;background:var(--img) top center/cover no-repeat;opacity:0;pointer-events:none}
+@media(hover:hover){
+  .c.fx-pop.in:hover .ph2.glitch::before{animation:fx-slice-a .9s steps(1) infinite}
+  .c.fx-pop.in:hover .ph2.glitch::after{animation:fx-slice-b .9s steps(1) infinite}
+}
+.fx-pop.in .ph2.glitch::before{animation:fx-slice-a .5s steps(1) .4s 2}
+.fx-pop.in .ph2.glitch::after{animation:fx-slice-b .5s steps(1) .4s 2}
+.ph2.glitch::before,.ph2.glitch::after{z-index:1}
+
+/* Katta ekran: scroll bilan almashadigan loyihalar */
+.show{position:relative;background:#050507}
+.screen{position:sticky;top:59px;height:calc(100svh - 59px);overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.shot{position:relative;width:min(1000px,82vw,150svh);aspect-ratio:21/10;animation:fx-tear .55s steps(2) both}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:drop-shadow(-3px 0 #ff003c88) drop-shadow(3px 0 #00e5ff88)}
+.shot.run::before{animation:fx-slice-a .6s steps(1) 2}
+.shot.run::after{animation:fx-slice-b .6s steps(1) 2}
+.cats{position:absolute;left:28px;top:24px;margin:0;padding:0;list-style:none;font:.8rem/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff8;z-index:3}
+.cats li.on{color:#fff;text-shadow:-2px 0 #ff003c,2px 0 #00e5ff}
+.time{position:absolute;left:28px;bottom:22px;font:.8rem ui-monospace,monospace;color:#fffb;z-index:3}
+.win{position:absolute;right:28px;bottom:28px;width:min(360px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:8px 8px 0 #00000088;z-index:3;animation:fx-window .45s cubic-bezier(.22,1,.36,1) both}
+.win .bar-t button{background:none;border:0;color:inherit;cursor:pointer;font-size:1.1rem;line-height:1;padding:2px 6px}
+.win-b{padding:16px}.win-b h3{margin:0 0 6px;font-size:1.3rem}.win-b p{margin:0 0 14px;color:var(--mute);font-size:.86rem}.win-b .code{margin-top:14px;margin-left:auto}
+/* televizor chiziqlari, shovqin va yugurib o'tuvchi nur */
+.crt{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0005 2px 4px),radial-gradient(transparent 55%,#000c)}
+.crt::before{content:"";position:absolute;inset:-60px;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");animation:fx-noise .6s steps(4) infinite}
+.crt i{position:absolute;left:0;right:0;top:0;height:2px;background:#39ff5a;box-shadow:0 0 14px 3px #39ff5a99;animation:fx-scan 5s linear infinite}
+
+/* Setka va kubiklar uchun joy */
+.has-fx{position:relative;isolation:isolate;overflow:hidden}
+.grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.cube{position:absolute;z-index:-1;width:var(--s);height:var(--s);perspective:500px;pointer-events:none;animation:fx-float 6s ease-in-out infinite alternate}
+.cube>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:fx-spin 14s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;border:1px solid var(--glow);border-radius:8px;background:linear-gradient(135deg,#2447ffcc,#0a0f3acc);font:600 calc(var(--s)*.3) ui-monospace,monospace;color:#fff}
+.cube span:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube span:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube span:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube.a{--s:64px;right:4%;top:22px}
+.cube.b{--s:44px;left:2%;bottom:26px;animation-delay:-2s}
+.cube.c2{--s:52px;right:8%;bottom:30px;animation-delay:-4s}
+
+@media(max-width:760px){
+  .screen{padding:80px 0 250px}
+  .shot{width:92vw}
+  .cats{left:16px;top:14px;line-height:1.6}
+  .win{right:16px;bottom:44px}
+  .time{left:16px;bottom:12px}
+  .cube.a{--s:36px;top:12px;right:14px}.cube.b,.cube.c2{display:none}
+}
+@media(max-height:500px){.screen{padding-top:10px}.shot{width:52vw;justify-self:start;margin-left:2vw}.cats{display:none}.win{bottom:10px;right:10px;width:38vw}.win-b p{display:none}}
+
+@keyframes fx-blink{50%{opacity:0}}
+@keyframes fx-open{from{clip-path:inset(46% 46% 46% 46% round 14px)}55%{clip-path:inset(46% 0 46% 0 round 14px)}to{clip-path:inset(-30px round 14px)}}
+@keyframes fx-window{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes fx-slice-a{0%{opacity:.8;clip-path:inset(12% 0 70% 0);transform:translateX(-10px);filter:hue-rotate(90deg)}25%{opacity:.8;clip-path:inset(64% 0 18% 0);transform:translateX(8px)}50%{opacity:0}75%{opacity:.7;clip-path:inset(40% 0 46% 0);transform:translateX(-6px)}100%{opacity:0}}
+@keyframes fx-slice-b{0%{opacity:0}20%{opacity:.8;clip-path:inset(76% 0 6% 0);transform:translateX(9px);filter:hue-rotate(-90deg)}45%{opacity:.7;clip-path:inset(28% 0 58% 0);transform:translateX(-8px)}70%{opacity:0}100%{opacity:0}}
+@keyframes fx-tear{0%{opacity:0;transform:translateX(-40px) skewX(18deg)}30%{opacity:1;transform:translateX(24px) skewX(-12deg)}60%{transform:translateX(-8px)}to{transform:none}}
+@keyframes fx-noise{25%{transform:translate(30px,-20px)}50%{transform:translate(-25px,15px)}75%{transform:translate(15px,35px)}}
+@keyframes fx-scan{from{transform:translateY(-10px)}to{transform:translateY(100svh)}}
+@keyframes fx-spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes fx-float{to{transform:translateY(-22px)}}
+
+@media(prefers-reduced-motion:reduce){
+  section .h::after,.shot,.win,.crt::before,.cube,.cube>div,.glitch::before,.glitch::after{animation:none!important}
+  .crt i{display:none}
+  .fx-pop{clip-path:none}.fx-pop.in{animation:none}
+}

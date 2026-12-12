@@ -1,0 +1,57 @@
+@property --mx{syntax:"<number>";inherits:true;initial-value:0}
+@property --my{syntax:"<number>";inherits:true;initial-value:0}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{--photo:min(78svh,50vw,760px);position:relative;height:calc(100svh - 59px);min-height:560px;overflow:hidden;isolation:isolate;transition:--mx .4s ease-out,--my .4s ease-out}
+.h-stage{position:absolute;inset:0;perspective:1100px}
+
+/* Orqa qatlam: perspektivali pol */
+.h-floor{position:absolute;inset:auto 0 0;height:46%;perspective:420px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.h-floor i{position:absolute;inset:0 -60%;transform-origin:bottom;transform:translateX(calc(var(--mx)*-18px)) rotateX(68deg);background-image:linear-gradient(#2447ff66 1px,transparent 1px),linear-gradient(90deg,#2447ff66 1px,transparent 1px);background-size:64px 64px}
+
+.h-ring{position:absolute;left:50%;bottom:calc(var(--photo)*.16);width:calc(var(--photo)*.92);aspect-ratio:1;border-radius:50%;border:2px solid var(--blue);box-shadow:0 0 90px #2447ffaa,inset 0 0 90px #2447ff55;transform:translateX(-50%) translate3d(calc(var(--mx)*-14px),calc(var(--my)*-10px),0)}
+
+/* O'rta qatlam: yuguruvchi ism */
+.h-name{-webkit-user-select:none;user-select:none;position:absolute;left:0;right:0;top:9%;overflow:hidden;font-size:clamp(5rem,27svh,17rem);line-height:1.12;transform:translate3d(calc(var(--mx)*-34px),calc(var(--my)*-18px),0);animation:h-fade-up .9s cubic-bezier(.22,1,.36,1) .35s both}
+.h-track{display:flex;width:max-content;white-space:nowrap;animation:h-marquee 30s linear infinite}
+.h-track span{padding-right:6vw;white-space:pre;background:linear-gradient(#fff,#8d93a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Old qatlam: fondan kesilgan rasm */
+.h-photo{position:absolute;left:50%;bottom:-10px;width:var(--photo);transform-origin:50% 100%;transform:translateX(-50%) translate3d(calc(var(--mx)*24px),calc(var(--my)*8px),0) rotateY(calc(var(--mx)*9deg)) rotateX(calc(var(--my)*-4deg));pointer-events:none}
+.h-photo img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);animation:h-rise-in 1.4s cubic-bezier(.22,1,.36,1) .2s both}
+
+/* Matn va tugmalar */
+.h-info,.h-actions{position:absolute;bottom:36px;z-index:2;animation:h-fade-up .9s cubic-bezier(.22,1,.36,1) .8s both}
+.h-info{left:max(clamp(22px,3.5vw,56px),env(safe-area-inset-left,0px));width:calc((100% - var(--photo))/2 - 24px);min-width:220px;max-width:380px}
+.h-actions{right:max(clamp(22px,3.5vw,56px),env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px;max-width:max(220px,calc((100% - var(--photo))/2 - 24px));animation-delay:1s}
+.tag{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--mute);font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase}.tag b{color:var(--glow);font-weight:500}
+.sub{color:var(--text);margin:16px 0 0;font-size:1.02rem;text-transform:uppercase;letter-spacing:.6px}
+
+@keyframes h-marquee{to{transform:translateX(-50%)}}
+@keyframes h-fade-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes h-rise-in{from{opacity:0;transform:translateY(4vh) scale(1.03)}to{opacity:1;transform:none}}
+@keyframes h-sway{from{--mx:-.55;--my:-.25}to{--mx:.55;--my:.25}}
+
+/* Sensorli ekranda sichqoncha yo'q: qatlamlar o'zi sekin tebranadi */
+@media(hover:none){.hero{animation:h-sway 6s ease-in-out infinite alternate}}
+
+/* Telefon va tik planshet: rasm tepada, matn pastda */
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .hero{--photo:min(100vw,60svh,640px);height:auto;min-height:0;padding-bottom:36px}
+  .h-stage{position:relative;height:calc(var(--photo) + 40px);overflow:hidden;border-bottom:1px solid var(--line)}
+  .h-name{top:2%;font-size:calc(var(--photo)*.3)}
+  .h-info,.h-actions{position:static;width:auto;min-width:0;max-width:34rem;margin:22px auto 0;padding:0 max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px))}
+}
+@media(max-width:480px){.h-actions .btn{width:100%}}
+
+/* Yotiq telefon */
+@media(orientation:landscape) and (max-height:500px){
+  .hero{--photo:min(82svh,40vw);min-height:300px}
+  .h-info,.h-actions{bottom:16px}
+  .h-name{top:2%;font-size:30svh}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero,.h-track,.h-name,.h-photo img,.h-info,.h-actions{animation:none}
+  .hero{--mx:0!important;--my:0!important}
+}

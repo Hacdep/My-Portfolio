@@ -1,0 +1,17 @@
+/* Rangni o'zgartirish: ota elementda --cb-primary3/5/6 bering */
+.creepy-btn{position:relative;display:inline-block;padding:0;border:0;border-radius:999px;background:#000;color:#fff;cursor:pointer;font:inherit;font-size:.9rem;letter-spacing:1.2px;text-transform:uppercase;text-align:center;outline:.1875em solid transparent;-webkit-tap-highlight-color:transparent}
+.creepy-btn__cover{position:relative;z-index:1;display:block;padding:1em 1.7em;border-radius:inherit;background:var(--cb-primary5,var(--blue));box-shadow:0 0 0 .125em #000 inset;transform-origin:1.5em 50%;transition:background-color .3s,transform .3s cubic-bezier(.65,0,.35,1)}
+.creepy-btn__eyes{position:absolute;right:1.4em;bottom:.55em;display:flex;align-items:center;gap:.375em;height:.85em;pointer-events:none}
+.creepy-btn__eye{position:relative;display:block;width:.85em;height:.85em;overflow:hidden;border-radius:50%;background:#f1f2f4;animation:cb-blink 3s infinite}
+.creepy-btn__pupil{position:absolute;top:50%;left:50%;width:.42em;height:.42em;border-radius:50%;background:#000}
+.creepy-btn:focus-visible{outline-color:var(--cb-primary3,var(--glow))}
+.creepy-btn:focus-visible .creepy-btn__cover{transform:rotate(-8deg);transition-timing-function:cubic-bezier(.65,0,.35,1.65)}
+@media(hover:hover){
+  .creepy-btn:hover .creepy-btn__cover{background:var(--cb-primary6,#1a37d6);transform:rotate(-8deg);transition-timing-function:cubic-bezier(.65,0,.35,1.65)}
+}
+/* Telefonda hover yo'q: ko'zlar ko'rinib turishi uchun qopqoq biroz ochiq */
+@media(hover:none){.creepy-btn__cover{transform:rotate(-3.5deg)}}
+.creepy-btn.glow{box-shadow:0 0 28px #2447ff66;font-size:.8rem}
+.creepy-btn:active .creepy-btn__cover{transform:rotate(0)}
+@keyframes cb-blink{0%,92%,100%{height:.85em;animation-timing-function:cubic-bezier(.32,0,.67,0)}96%{height:0;animation-timing-function:cubic-bezier(.33,1,.68,1)}}
+@media(prefers-reduced-motion:reduce){.creepy-btn__eye{animation:none}}
